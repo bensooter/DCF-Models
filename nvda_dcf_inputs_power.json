@@ -1,0 +1,575 @@
+{
+  "company": {
+    "metadata": {
+      "company_name": "NVIDIA Corporation",
+      "ticker": "NVDA",
+      "exchange": "NASDAQ",
+      "reporting_currency": "USD",
+      "fiscal_year_end": "Last Sunday in January (e.g., FY2025 ended Jan 26, 2025)",
+      "last_updated": "2025-09-13"
+    },
+    "latest_results_q2_fy26": {
+      "quarter_end": "2025-07-27",
+      "revenue_usd_b": 46.743,
+      "data_center_revenue_usd_b": 41.1,
+      "gaap_gross_margin_pct": 72.4,
+      "non_gaap_gross_margin_pct": 72.7,
+      "non_gaap_gross_margin_ex_H20_pct": 72.3,
+      "gaap_op_ex_usd_b": 5.413,
+      "non_gaap_op_ex_usd_b": 3.795,
+      "gaap_net_income_usd_b": 26.422,
+      "non_gaap_net_income_usd_b": 25.783,
+      "weighted_avg_diluted_shares_b": 24.532,
+      "q3_fy26_guidance": {
+        "revenue_midpoint_usd_b": 54.0,
+        "gaap_gross_margin_mid_pct": 73.3,
+        "non_gaap_gross_margin_mid_pct": 73.5,
+        "tax_rate_pct": 16.5,
+        "non_gaap_opex_usd_b": 4.2
+      },
+      "balance_sheet_as_of_2025_07_27": {
+        "cash_cash_equivalents_and_marketable_securities_usd_b": 56.791,
+        "inventories_usd_b": 14.962,
+        "accounts_receivable_usd_b": 27.808,
+        "prepaid_and_other_current_assets_usd_b": 2.658,
+        "total_assets_usd_b": 140.74,
+        "accounts_payable_usd_b": 9.064,
+        "accrued_and_other_current_liabilities_usd_b": 15.193,
+        "long_term_debt_usd_b": 8.466,
+        "shareholders_equity_usd_b": 100.131
+      }
+    },
+    "historical_segment_revenue_fy": [
+      {
+        "fiscal_year": "FY2025",
+        "compute_and_networking_usd_b": 116.193,
+        "graphics_usd_b": 14.304,
+        "total_usd_b": 130.497
+      },
+      {
+        "fiscal_year": "FY2024",
+        "compute_and_networking_usd_b": 47.405,
+        "graphics_usd_b": 13.517,
+        "total_usd_b": 60.922
+      }
+    ],
+    "supply_commitments_and_prepaids": {
+      "prepaid_supply_and_capacity_agreements_usd_b": 1.747,
+      "purchase_obligations_total_usd_b": 45.079,
+      "purchase_obligations_breakout_usd_b": {
+        "fy2026": 35.727,
+        "fy2027": 3.666,
+        "fy2028": 2.992,
+        "fy2029": 2.054,
+        "fy2030": 0.422,
+        "fy2031_plus": 0.218
+      },
+      "cloud_service_agreements_multi_year_usd_b": 10.9
+    }
+  },
+  "wacc_assumptions": {
+    "currency": "USD",
+    "risk_free_rate_10y_treasury_pct": 4.04,
+    "equity_risk_premium_pct_range": [
+      4.3,
+      5.5
+    ],
+    "beta_levered_5y_monthly": 2.1,
+    "cost_of_debt_nominal_pct": 4.0,
+    "marginal_tax_rate_pct": 16.5,
+    "target_capital_structure": {
+      "debt_weight_pct": 10.0,
+      "equity_weight_pct": 90.0
+    },
+    "notes": "Use CAPM for cost of equity = Rf + beta * ERP. Adjust capital structure weights as needed. Cost of debt reflects low-coupon senior notes outstanding."
+  },
+  "power_inputs": {
+    "gpu_power_draw_watts": {
+      "H100_SXM": 700,
+      "H200_SXM": 700,
+      "B200_est": 1000
+    },
+    "system_power_draw": {
+      "DGX_H100_or_H200_8GPU_max_kW": 10.2,
+      "GB200_NVL72_rack_kW": 120.0
+    },
+    "pue_reference": {
+      "hyperscale_best_practice": 1.1,
+      "efficient_colo": 1.3,
+      "industry_average": 1.58,
+      "small_enterprise_typical": 2.0
+    },
+    "electricity_prices_reference": {
+      "us_industrial_avg_usd_per_kwh_jun2025": 0.0886,
+      "us_commercial_avg_usd_per_kwh_jun2025": 0.1363,
+      "eu_nonhousehold_avg_eur_per_kwh_H2_2024": 0.1899,
+      "taiwan_large_user_time_of_use_ntd_per_kwh": {
+        "summer_peak": 10.2,
+        "non_summer_peak_3pm_to_9pm": 9.9,
+        "off_peak": 2.61
+      },
+      "fx_assumptions": {
+        "eur_usd": 1.08,
+        "twd_usd": 32.0
+      }
+    }
+  },
+  "scenarios": {
+    "electricity_price_scenarios_usd_per_kwh": {
+      "low": 0.07,
+      "base": 0.1,
+      "high": 0.2,
+      "stress": 0.3
+    },
+    "pue_scenarios": {
+      "best": 1.1,
+      "typical": 1.58,
+      "poor": 2.0
+    },
+    "notes": "Pair any electricity price scenario with a PUE scenario to compute energy cost per GPU-year or per rack-year."
+  },
+  "derived_energy_cost_examples": [
+    {
+      "asset": "Single_GPU_700W",
+      "it_power_kw": 0.7,
+      "pue_case": "best",
+      "electricity_price_case": "low",
+      "annual_energy_cost_usd": 472.16,
+      "annual_energy_kwh_total": 6745.0
+    },
+    {
+      "asset": "Single_GPU_700W",
+      "it_power_kw": 0.7,
+      "pue_case": "best",
+      "electricity_price_case": "base",
+      "annual_energy_cost_usd": 674.52,
+      "annual_energy_kwh_total": 6745.0
+    },
+    {
+      "asset": "Single_GPU_700W",
+      "it_power_kw": 0.7,
+      "pue_case": "best",
+      "electricity_price_case": "high",
+      "annual_energy_cost_usd": 1349.04,
+      "annual_energy_kwh_total": 6745.0
+    },
+    {
+      "asset": "Single_GPU_700W",
+      "it_power_kw": 0.7,
+      "pue_case": "best",
+      "electricity_price_case": "stress",
+      "annual_energy_cost_usd": 2023.56,
+      "annual_energy_kwh_total": 6745.0
+    },
+    {
+      "asset": "Single_GPU_700W",
+      "it_power_kw": 0.7,
+      "pue_case": "typical",
+      "electricity_price_case": "low",
+      "annual_energy_cost_usd": 678.2,
+      "annual_energy_kwh_total": 9689.0
+    },
+    {
+      "asset": "Single_GPU_700W",
+      "it_power_kw": 0.7,
+      "pue_case": "typical",
+      "electricity_price_case": "base",
+      "annual_energy_cost_usd": 968.86,
+      "annual_energy_kwh_total": 9689.0
+    },
+    {
+      "asset": "Single_GPU_700W",
+      "it_power_kw": 0.7,
+      "pue_case": "typical",
+      "electricity_price_case": "high",
+      "annual_energy_cost_usd": 1937.71,
+      "annual_energy_kwh_total": 9689.0
+    },
+    {
+      "asset": "Single_GPU_700W",
+      "it_power_kw": 0.7,
+      "pue_case": "typical",
+      "electricity_price_case": "stress",
+      "annual_energy_cost_usd": 2906.57,
+      "annual_energy_kwh_total": 9689.0
+    },
+    {
+      "asset": "Single_GPU_700W",
+      "it_power_kw": 0.7,
+      "pue_case": "poor",
+      "electricity_price_case": "low",
+      "annual_energy_cost_usd": 858.48,
+      "annual_energy_kwh_total": 12264.0
+    },
+    {
+      "asset": "Single_GPU_700W",
+      "it_power_kw": 0.7,
+      "pue_case": "poor",
+      "electricity_price_case": "base",
+      "annual_energy_cost_usd": 1226.4,
+      "annual_energy_kwh_total": 12264.0
+    },
+    {
+      "asset": "Single_GPU_700W",
+      "it_power_kw": 0.7,
+      "pue_case": "poor",
+      "electricity_price_case": "high",
+      "annual_energy_cost_usd": 2452.8,
+      "annual_energy_kwh_total": 12264.0
+    },
+    {
+      "asset": "Single_GPU_700W",
+      "it_power_kw": 0.7,
+      "pue_case": "poor",
+      "electricity_price_case": "stress",
+      "annual_energy_cost_usd": 3679.2,
+      "annual_energy_kwh_total": 12264.0
+    },
+    {
+      "asset": "DGX_8x_H100/H200_10.2kW",
+      "it_power_kw": 10.2,
+      "pue_case": "best",
+      "electricity_price_case": "low",
+      "annual_energy_cost_usd": 6880.1,
+      "annual_energy_kwh_total": 98287.0
+    },
+    {
+      "asset": "DGX_8x_H100/H200_10.2kW",
+      "it_power_kw": 10.2,
+      "pue_case": "best",
+      "electricity_price_case": "base",
+      "annual_energy_cost_usd": 9828.72,
+      "annual_energy_kwh_total": 98287.0
+    },
+    {
+      "asset": "DGX_8x_H100/H200_10.2kW",
+      "it_power_kw": 10.2,
+      "pue_case": "best",
+      "electricity_price_case": "high",
+      "annual_energy_cost_usd": 19657.44,
+      "annual_energy_kwh_total": 98287.0
+    },
+    {
+      "asset": "DGX_8x_H100/H200_10.2kW",
+      "it_power_kw": 10.2,
+      "pue_case": "best",
+      "electricity_price_case": "stress",
+      "annual_energy_cost_usd": 29486.16,
+      "annual_energy_kwh_total": 98287.0
+    },
+    {
+      "asset": "DGX_8x_H100/H200_10.2kW",
+      "it_power_kw": 10.2,
+      "pue_case": "typical",
+      "electricity_price_case": "low",
+      "annual_energy_cost_usd": 9882.33,
+      "annual_energy_kwh_total": 141176.0
+    },
+    {
+      "asset": "DGX_8x_H100/H200_10.2kW",
+      "it_power_kw": 10.2,
+      "pue_case": "typical",
+      "electricity_price_case": "base",
+      "annual_energy_cost_usd": 14117.62,
+      "annual_energy_kwh_total": 141176.0
+    },
+    {
+      "asset": "DGX_8x_H100/H200_10.2kW",
+      "it_power_kw": 10.2,
+      "pue_case": "typical",
+      "electricity_price_case": "high",
+      "annual_energy_cost_usd": 28235.23,
+      "annual_energy_kwh_total": 141176.0
+    },
+    {
+      "asset": "DGX_8x_H100/H200_10.2kW",
+      "it_power_kw": 10.2,
+      "pue_case": "typical",
+      "electricity_price_case": "stress",
+      "annual_energy_cost_usd": 42352.85,
+      "annual_energy_kwh_total": 141176.0
+    },
+    {
+      "asset": "DGX_8x_H100/H200_10.2kW",
+      "it_power_kw": 10.2,
+      "pue_case": "poor",
+      "electricity_price_case": "low",
+      "annual_energy_cost_usd": 12509.28,
+      "annual_energy_kwh_total": 178704.0
+    },
+    {
+      "asset": "DGX_8x_H100/H200_10.2kW",
+      "it_power_kw": 10.2,
+      "pue_case": "poor",
+      "electricity_price_case": "base",
+      "annual_energy_cost_usd": 17870.4,
+      "annual_energy_kwh_total": 178704.0
+    },
+    {
+      "asset": "DGX_8x_H100/H200_10.2kW",
+      "it_power_kw": 10.2,
+      "pue_case": "poor",
+      "electricity_price_case": "high",
+      "annual_energy_cost_usd": 35740.8,
+      "annual_energy_kwh_total": 178704.0
+    },
+    {
+      "asset": "DGX_8x_H100/H200_10.2kW",
+      "it_power_kw": 10.2,
+      "pue_case": "poor",
+      "electricity_price_case": "stress",
+      "annual_energy_cost_usd": 53611.2,
+      "annual_energy_kwh_total": 178704.0
+    },
+    {
+      "asset": "GB200_NVL72_120kW",
+      "it_power_kw": 120.0,
+      "pue_case": "best",
+      "electricity_price_case": "low",
+      "annual_energy_cost_usd": 80942.4,
+      "annual_energy_kwh_total": 1156320.0
+    },
+    {
+      "asset": "GB200_NVL72_120kW",
+      "it_power_kw": 120.0,
+      "pue_case": "best",
+      "electricity_price_case": "base",
+      "annual_energy_cost_usd": 115632.0,
+      "annual_energy_kwh_total": 1156320.0
+    },
+    {
+      "asset": "GB200_NVL72_120kW",
+      "it_power_kw": 120.0,
+      "pue_case": "best",
+      "electricity_price_case": "high",
+      "annual_energy_cost_usd": 231264.0,
+      "annual_energy_kwh_total": 1156320.0
+    },
+    {
+      "asset": "GB200_NVL72_120kW",
+      "it_power_kw": 120.0,
+      "pue_case": "best",
+      "electricity_price_case": "stress",
+      "annual_energy_cost_usd": 346896.0,
+      "annual_energy_kwh_total": 1156320.0
+    },
+    {
+      "asset": "GB200_NVL72_120kW",
+      "it_power_kw": 120.0,
+      "pue_case": "typical",
+      "electricity_price_case": "low",
+      "annual_energy_cost_usd": 116262.72,
+      "annual_energy_kwh_total": 1660896.0
+    },
+    {
+      "asset": "GB200_NVL72_120kW",
+      "it_power_kw": 120.0,
+      "pue_case": "typical",
+      "electricity_price_case": "base",
+      "annual_energy_cost_usd": 166089.6,
+      "annual_energy_kwh_total": 1660896.0
+    },
+    {
+      "asset": "GB200_NVL72_120kW",
+      "it_power_kw": 120.0,
+      "pue_case": "typical",
+      "electricity_price_case": "high",
+      "annual_energy_cost_usd": 332179.2,
+      "annual_energy_kwh_total": 1660896.0
+    },
+    {
+      "asset": "GB200_NVL72_120kW",
+      "it_power_kw": 120.0,
+      "pue_case": "typical",
+      "electricity_price_case": "stress",
+      "annual_energy_cost_usd": 498268.8,
+      "annual_energy_kwh_total": 1660896.0
+    },
+    {
+      "asset": "GB200_NVL72_120kW",
+      "it_power_kw": 120.0,
+      "pue_case": "poor",
+      "electricity_price_case": "low",
+      "annual_energy_cost_usd": 147168.0,
+      "annual_energy_kwh_total": 2102400.0
+    },
+    {
+      "asset": "GB200_NVL72_120kW",
+      "it_power_kw": 120.0,
+      "pue_case": "poor",
+      "electricity_price_case": "base",
+      "annual_energy_cost_usd": 210240.0,
+      "annual_energy_kwh_total": 2102400.0
+    },
+    {
+      "asset": "GB200_NVL72_120kW",
+      "it_power_kw": 120.0,
+      "pue_case": "poor",
+      "electricity_price_case": "high",
+      "annual_energy_cost_usd": 420480.0,
+      "annual_energy_kwh_total": 2102400.0
+    },
+    {
+      "asset": "GB200_NVL72_120kW",
+      "it_power_kw": 120.0,
+      "pue_case": "poor",
+      "electricity_price_case": "stress",
+      "annual_energy_cost_usd": 630720.0,
+      "annual_energy_kwh_total": 2102400.0
+    }
+  ],
+  "power_price_to_financials": {
+    "foundry_energy_pass_through": {
+      "description": "Assumed fraction of foundry/OSAT energy cost increases that flow into NVIDIA's COGS via wafer and packaging prices.",
+      "energy_cost_share_of_wafer_cost_range_pct": [
+        5,
+        20
+      ],
+      "pass_through_fraction_range_pct": [
+        50,
+        100
+      ],
+      "base_energy_cost_share_pct": 10,
+      "base_pass_through_fraction_pct": 75,
+      "COGS_impact_formula": "gross_margin_new = gross_margin_base - (energy_cost_share_pct * pass_through_fraction_pct * electricity_price_change_pct)"
+    },
+    "demand_elasticity": {
+      "description": "Heuristic linking customers' power price increases to NVIDIA Data Center demand growth and/or ASP pressure.",
+      "elasticity_growth_pp_per_10pct_power_increase": -0.5,
+      "asp_pressure_pct_per_10pct_power_increase": -0.25,
+      "note": "Tune to your view; empirically validate where possible with customer TCO and procurement data."
+    },
+    "tco_formulas": {
+      "gpu_year_energy_cost": "gpu_power_kw * PUE * 8760 * electricity_price_usd_per_kwh",
+      "nvl72_rack_energy_cost": "120 * PUE * 8760 * electricity_price_usd_per_kwh",
+      "gpu_hour_energy_cost": "gpu_power_kw * PUE * electricity_price_usd_per_kwh"
+    }
+  },
+  "dcf_modeling_inputs": {
+    "revenue_model": {
+      "segments": [
+        {
+          "name": "Compute & Networking",
+          "share_of_total_pct_fy2025": 89.04
+        },
+        {
+          "name": "Graphics",
+          "share_of_total_pct_fy2025": 10.96
+        }
+      ],
+      "near_term_growth_drivers": [
+        "Hopper/Blackwell shipments and ramps (Data Center)",
+        "Networking (InfiniBand and Ethernet for AI)",
+        "Gaming GPU refresh cycle",
+        "Automotive (DRIVE/Thor) and edge compute"
+      ]
+    },
+    "margin_model": {
+      "starting_non_gaap_gross_margin_pct": 72.7,
+      "guidance_non_gaap_gross_margin_mid_pct": 73.5,
+      "opex_as_pct_of_revenue_near_term": 8.1,
+      "stock_based_comp_note": "Consider adding SBC back to FCF if treating as a non-cash expense, but be mindful of dilution/buybacks."
+    },
+    "capex_and_working_capital": {
+      "capex_percent_of_revenue_start": 3.5,
+      "working_capital_note": "Use latest AR, inventory, AP as anchors; reflect supply prepayments and purchase obligations in cash flow timing."
+    },
+    "taxes": {
+      "effective_tax_rate_pct_near_term": 16.5
+    },
+    "terminal": {
+      "long_term_growth_rate_pct_range": [
+        2.0,
+        4.0
+      ],
+      "steady_state_opex_pct_of_revenue": 7.0,
+      "steady_state_gross_margin_pct_range": [
+        68.0,
+        75.0
+      ]
+    }
+  },
+  "sources": [
+    {
+      "title": "NVIDIA Q2 FY2026 press release & financial tables",
+      "url": "https://nvidianews.nvidia.com/news/nvidia-announces-financial-results-for-second-quarter-fiscal-2026",
+      "date_accessed": "2025-09-13"
+    },
+    {
+      "title": "NVIDIA Form 10-K for FY2025 (filed Feb 26, 2025)",
+      "url": "https://s201.q4cdn.com/141608511/files/doc_financials/2025/q4/177440d5-3b32-4185-8cc8-95500a9dc783.pdf",
+      "date_accessed": "2025-09-13"
+    },
+    {
+      "title": "EIA Table 5.3 - Average Price of Electricity to Ultimate Customers, June 2025",
+      "url": "https://www.eia.gov/electricity/monthly/epm_table_grapher.php?t=epmt_5_3",
+      "date_accessed": "2025-09-13"
+    },
+    {
+      "title": "Eurostat - Electricity price statistics (non-household, H2 2024)",
+      "url": "https://ec.europa.eu/eurostat/statistics-explained/index.php?title=Electricity_price_statistics",
+      "date_accessed": "2025-09-13"
+    },
+    {
+      "title": "Taiwan News - Taipower new rates for large electricity users (Jan 6, 2025)",
+      "url": "https://taiwannews.com.tw/news/6007594",
+      "date_accessed": "2025-09-13"
+    },
+    {
+      "title": "Taipei Times - Industrial rate increases incl. 25% for ultra-high voltage users (Mar 25, 2024)",
+      "url": "https://www.taipeitimes.com/News/biz/archives/2024/03/25/2003815411",
+      "date_accessed": "2025-09-13"
+    },
+    {
+      "title": "NVIDIA DGX H100/H200 User Guide - Power Specifications (10.2kW max)",
+      "url": "https://docs.nvidia.com/dgx/dgxh100-user-guide/introduction-to-dgxh100.html",
+      "date_accessed": "2025-09-13"
+    },
+    {
+      "title": "GB200 NVL72 power estimate (~120 kW/rack)",
+      "url": "https://www.sunbirddcim.com/blog/your-data-center-ready-nvidia-gb200-nvl72",
+      "date_accessed": "2025-09-13"
+    },
+    {
+      "title": "Google Data Centers - PUE (TTM ~1.09\u20131.10)",
+      "url": "https://datacenters.google/efficiency",
+      "date_accessed": "2025-09-13"
+    },
+    {
+      "title": "Uptime Institute / Sunbird - Industry average PUE ~1.58",
+      "url": "https://www.sunbirddcim.com/blog/pue-still-most-important-metric-data-center-efficiency",
+      "date_accessed": "2025-09-13"
+    },
+    {
+      "title": "U.S. 10-Year Treasury Yield (FRED DGS10)",
+      "url": "https://fred.stlouisfed.org/series/DGS10",
+      "date_accessed": "2025-09-13"
+    },
+    {
+      "title": "Damodaran - Equity Risk Premiums (resources)",
+      "url": "https://people.stern.nyu.edu/adamodar/New_Home_Page/Index.html",
+      "date_accessed": "2025-09-13"
+    },
+    {
+      "title": "NVIDIA Form 10-Q Q1 FY2026 (debt schedule)",
+      "url": "https://s201.q4cdn.com/141608511/files/doc_financials/2026/q1/b6df1c5c-5cb6-4a41-9d28-dd1bcd34cc26.pdf",
+      "date_accessed": "2025-09-13"
+    },
+    {
+      "title": "Sunbird DCIM \u2013 NVIDIA H200 power requirements (TDP ~700W)",
+      "url": "https://www.sunbirddcim.com/blog/nvidia-h200-power-requirements-can-your-racks-support-them",
+      "date_accessed": "2025-09-13"
+    },
+    {
+      "title": "Continuum Labs \u2013 GB200 NVL72 overview (power ~120 kW/rack)",
+      "url": "https://training.continuumlabs.ai/infrastructure/servers-and-chips/nvidia-gb200-nvl72",
+      "date_accessed": "2025-09-13"
+    }
+  ],
+  "disclaimers": [
+    "Electricity-price-to-demand and COGS pass-through sensitivities are modeling placeholders and should be calibrated to your view and/or customer TCO data.",
+    "B200/GB200 power figures are based on third-party estimates and may change as production systems ship broadly.",
+    "Convert local-currency tariffs (EUR, TWD) to USD with your preferred FX; sample FX included for convenience only.",
+    "Use non-GAAP margins consistently or reconcile to GAAP depending on your DCF conventions."
+  ]
+}
